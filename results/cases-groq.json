@@ -1,0 +1,317 @@
+{
+  "batch": "caa8af58-f459-4e11-8fb8-7feb08d6e5a8",
+  "day": "2026-12-29",
+  "calls": [
+    {
+      "customer": 1,
+      "key": "7",
+      "text": "",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "7",
+        "Invalid key. Please use 1, 2 or 3.",
+        "A human coordinator will review this case."
+      ],
+      "action": "review",
+      "reason": "Invalid keypad response. Verify manually.",
+      "human": true
+    },
+    {
+      "customer": 2,
+      "key": null,
+      "text": "",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "[no answer]",
+        "No answer. Hold for retry."
+      ],
+      "action": "retry",
+      "reason": "No answer. Hold until retry.",
+      "human": false
+    },
+    {
+      "customer": 3,
+      "key": "1",
+      "text": "Actually, I will not be home",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Actually, I will not be home",
+        "A human coordinator will review this case."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "slot": null,
+        "intent": "away"
+      },
+      "action": "review",
+      "reason": "Customer is away despite initial confirmation.",
+      "human": true,
+      "engine": "Groq",
+      "error": ""
+    },
+    {
+      "customer": 4,
+      "key": "1",
+      "text": "Come sometime after lunch, maybe",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Come sometime after lunch, maybe",
+        "A human coordinator will review this case."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "slot": null,
+        "intent": "unclear"
+      },
+      "action": "review",
+      "reason": "Ambiguous time. Ask for an exact window.",
+      "human": true,
+      "engine": "Groq",
+      "error": ""
+    },
+    {
+      "customer": 5,
+      "key": "3",
+      "text": "Fridge leaking, near Metro Gate 2, 9 am",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "3",
+        "Let's check another time.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Fridge leaking, near Metro Gate 2, 9 am",
+        "A human coordinator will review this case."
+      ],
+      "details": {
+        "problem": "Fridge leaking",
+        "landmark": "near Metro Gate 2",
+        "slot": "09:00",
+        "intent": "details"
+      },
+      "action": "review",
+      "reason": "All technicians busy. Keep original hold.",
+      "human": true,
+      "engine": "Groq",
+      "error": ""
+    },
+    {
+      "customer": 6,
+      "key": "1",
+      "text": "There is a burning smell from the washing machine",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "There is a burning smell from the washing machine",
+        "A human coordinator will review this case."
+      ],
+      "details": {
+        "problem": "There is a burning smell from the washing machine",
+        "landmark": null,
+        "slot": null,
+        "intent": "urgent"
+      },
+      "action": "review",
+      "reason": "Urgent hazard. Escalate immediately and pause dispatch.",
+      "human": true,
+      "engine": "Groq",
+      "error": ""
+    },
+    {
+      "customer": 7,
+      "key": "1",
+      "text": "How much will the repair cost?",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "How much will the repair cost?",
+        "I don't know that from our FAQ. I'll refer this to the team.",
+        "A human coordinator will review this case."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "slot": null,
+        "intent": "question"
+      },
+      "source": "",
+      "action": "review",
+      "reason": "No supported answer in the FAQ.",
+      "human": true,
+      "engine": "Groq",
+      "error": ""
+    },
+    {
+      "customer": 8,
+      "key": "1",
+      "text": "Do not call me again",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Do not call me again",
+        "No further calls."
+      ],
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "slot": null,
+        "intent": "stop"
+      },
+      "action": "review",
+      "reason": "Calls suppressed. Resolve booking without calling.",
+      "human": true,
+      "engine": "Groq",
+      "error": ""
+    },
+    {
+      "customer": 9,
+      "key": "2",
+      "text": "",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "2",
+        "Your visit is cancelled."
+      ],
+      "action": "cancel",
+      "reason": "Explicit cancellation released the window.",
+      "human": false
+    },
+    {
+      "customer": 10,
+      "key": "1",
+      "text": "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, शाम 4 बजे",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, शाम 4 बजे"
+      ],
+      "details": {
+        "problem": "फ्रिज ठंडा नहीं हो रहा",
+        "landmark": "मंदिर के पास",
+        "slot": "16:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "Groq",
+      "error": ""
+    }
+  ],
+  "schedule": [
+    {
+      "technician": "Neha",
+      "slot": "09:00",
+      "customer": "Asha",
+      "status": "held",
+      "reason": "Invalid keypad response. Verify manually."
+    },
+    {
+      "technician": "Neha",
+      "slot": "11:00",
+      "customer": "Jai",
+      "status": "held",
+      "reason": "Ambiguous time. Ask for an exact window."
+    },
+    {
+      "technician": "Neha",
+      "slot": "14:00",
+      "customer": "Tara",
+      "status": "held",
+      "reason": "No supported answer in the FAQ."
+    },
+    {
+      "technician": "Neha",
+      "slot": "16:00",
+      "customer": "Preeti",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "09:00",
+      "customer": "Dev",
+      "status": "held",
+      "reason": "No answer. Hold until retry."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "11:00",
+      "customer": "Noor",
+      "status": "held",
+      "reason": "All technicians busy. Keep original hold."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "14:00",
+      "customer": "Om",
+      "status": "held",
+      "reason": "Calls suppressed. Resolve booking without calling."
+    },
+    {
+      "technician": "Leela",
+      "slot": "09:00",
+      "customer": "Isha",
+      "status": "held",
+      "reason": "Customer is away despite initial confirmation."
+    },
+    {
+      "technician": "Leela",
+      "slot": "11:00",
+      "customer": "Ravi",
+      "status": "held",
+      "reason": "Urgent hazard. Escalate immediately and pause dispatch."
+    },
+    {
+      "technician": "Leela",
+      "slot": "14:00",
+      "customer": "Pia",
+      "status": "standby",
+      "reason": "First eligible standby for released 14:00 window."
+    }
+  ],
+  "queue": [
+    {
+      "reason": "Invalid keypad response. Verify manually.",
+      "customer": 1
+    },
+    {
+      "reason": "Customer is away despite initial confirmation.",
+      "customer": 3
+    },
+    {
+      "reason": "Ambiguous time. Ask for an exact window.",
+      "customer": 4
+    },
+    {
+      "reason": "All technicians busy. Keep original hold.",
+      "customer": 5
+    },
+    {
+      "reason": "Urgent hazard. Escalate immediately and pause dispatch.",
+      "customer": 6
+    },
+    {
+      "reason": "No supported answer in the FAQ.",
+      "customer": 7
+    },
+    {
+      "reason": "Calls suppressed. Resolve booking without calling.",
+      "customer": 8
+    }
+  ]
+}

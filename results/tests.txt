@@ -1,0 +1,36 @@
+01 Asha    review     Invalid keypad response. Verify manually. 
+02 Dev     retry      No answer. Hold until retry. 
+03 Isha    review     Customer is away despite initial confirmation. 
+04 Jai     review     Ambiguous time. Ask for an exact window. 
+05 Noor    review     All technicians busy. Keep original hold. 
+06 Ravi    review     Urgent hazard. Escalate immediately and pause dispatch. 
+07 Tara    review     No supported answer in the FAQ. 
+08 Om      review     Calls suppressed. Resolve booking without calling. 
+09 Mira    cancel     Explicit cancellation released the window. 
+10 Preeti  confirmed  Details complete and booked time matches. 
+Batch 71e35be6-c529-4c6b-a21b-b02c812b5f7c for 2026-12-29
+01 Asha    confirmed  Details complete and booked time matches. 
+02 Dev     confirmed  Details complete and booked time matches. 
+03 Isha    confirmed  Details complete and booked time matches. 
+04 Jai     moved      Requested 16:00 available. Old window released. 
+05 Noor    confirmed  Details complete and booked time matches. 
+06 Ravi    cancel     Explicit cancellation released the window. 
+07 Tara    confirmed  Details complete and booked time matches. 
+08 Om      confirmed  Details complete and booked time matches. 
+09 Mira    cancel     Explicit cancellation released the window. 
+10 Preeti  confirmed  Details complete and booked time matches. 
+test_duplicate_rejected_by_postgres (__main__.DispatchTests.test_duplicate_rejected_by_postgres) ... ok
+test_eight_cases (__main__.DispatchTests.test_eight_cases) ... ok
+test_faq (__main__.DispatchTests.test_faq) ... ok
+test_model_failure_and_mixed_signals (__main__.DispatchTests.test_model_failure_and_mixed_signals) ... ok
+test_replay_and_suppression (__main__.DispatchTests.test_replay_and_suppression) ... ok
+test_rollback (__main__.DispatchTests.test_rollback) ... ok
+test_samples (__main__.DispatchTests.test_samples) ... ok
+test_saved_groq_evidence (__main__.DispatchTests.test_saved_groq_evidence) ... ok
+test_schedule (__main__.DispatchTests.test_schedule) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.756s
+
+OK
+Batch 10eb16f6-ea1a-4f44-be67-311c929b8ab3 for 2026-12-29

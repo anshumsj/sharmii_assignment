@@ -1,0 +1,22 @@
+01 Asha    review     Invalid keypad response. Verify manually. 
+02 Dev     retry      No answer. Hold until retry. 
+03 Isha    review     Customer is away despite initial confirmation. 
+04 Jai     review     Ambiguous time. Ask for an exact window. 
+05 Noor    review     All technicians busy. Keep original hold. 
+06 Ravi    review     Urgent hazard. Escalate immediately and pause dispatch. 
+07 Tara    review     No supported answer in the FAQ. 
+08 Om      review     Calls suppressed. Resolve booking without calling. 
+09 Mira    cancel     Explicit cancellation released the window. 
+10 Preeti  confirmed  Details complete and booked time matches. 
+Batch 2e7cb149-3c96-48b3-977e-9f0b1dc8b794 for 2026-12-29
+Neha 09:00 Asha held Invalid keypad response. Verify manually.
+Neha 11:00 Jai held Ambiguous time. Ask for an exact window.
+Neha 14:00 Tara held No supported answer in the FAQ.
+Neha 16:00 Preeti confirmed Details complete and booked time matches.
+Kabir 09:00 Dev held No answer. Hold until retry.
+Kabir 11:00 Noor held All technicians busy. Keep original hold.
+Kabir 14:00 Om held Calls suppressed. Resolve booking without calling.
+Leela 09:00 Isha held Customer is away despite initial confirmation.
+Leela 11:00 Ravi held Urgent hazard. Escalate immediately and pause dispatch.
+Leela 14:00 Pia standby First eligible standby for released 14:00 window.
+Human queue [{'reason': 'Invalid keypad response. Verify manually.', 'customer': 1}, {'reason': 'Customer is away despite initial confirmation.', 'customer': 3}, {'reason': 'Ambiguous time. Ask for an exact window.', 'customer': 4}, {'reason': 'All technicians busy. Keep original hold.', 'customer': 5}, {'reason': 'Urgent hazard. Escalate immediately and pause dispatch.', 'customer': 6}, {'reason': 'No supported answer in the FAQ.', 'customer': 7}, {'reason': 'Calls suppressed. Resolve booking without calling.', 'customer': 8}]

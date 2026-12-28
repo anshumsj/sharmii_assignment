@@ -1,0 +1,26 @@
+{
+  "customer": 1,
+  "key": "1",
+  "text": "What is the inspection fee?",
+  "transcript": [
+    "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "1",
+    "Thank you for confirming.",
+    "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+    "What is the inspection fee?",
+    "A diagnostic visit costs ₹299. Parts and repair labour require a separate quote.",
+    "A human coordinator will review this case."
+  ],
+  "details": {
+    "problem": null,
+    "landmark": null,
+    "slot": null,
+    "intent": "question"
+  },
+  "source": "P1",
+  "action": "review",
+  "reason": "Missing details. Keep the original hold.",
+  "human": true,
+  "engine": "Groq",
+  "error": ""
+}

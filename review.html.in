@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay · Visit dispatch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#142f34;font:18px 'Segoe UI',sans-serif}header{background:#11363b;color:white;display:flex;align-items:center;gap:24px;padding:18px 4%}header b{font-size:27px;letter-spacing:-1px}header span{margin-left:auto;color:#b4edd3}nav{display:flex;flex-wrap:wrap}button{cursor:pointer;font:inherit;border:0;color:inherit;background:none;padding:10px 16px;border-radius:8px}nav button{font-size:17px;color:#e0efea}nav .on{background:#c5f4ad;color:#143d35}main{width:92%;max-width:1530px;margin:auto}h1{letter-spacing:-1.4px;font-size:36px;margin:18px 0 20px}h1 span{font-weight:400;font-size:17px;letter-spacing:0;float:right;margin-top:14px}h2{font-size:28px}h3,small{font: bold 15px 'Segoe UI';letter-spacing:1px;text-transform:uppercase;color:#46716c}h3{margin:0 0 16px}p{line-height:1.45}article,aside,.stats{background:white;border:1px solid #d5ded6;border-radius:16px;padding:24px}aside{padding:10px}aside button{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 14px;margin:2px 0;font-weight:600}button:hover,aside .on{background:#dfece3}aside .on{box-shadow:inset 4px 0 #187361}aside span{color:#73918c;font:15px Consolas}em{margin-left:auto;font:600 15px 'Segoe UI';color:#07664f;background:#d9f3e5;border-radius:6px;padding:4px 10px}.review,.retry,.cancel{background:#fff0d6;color:#904e10}.urgent{background:#ffded7;color:#a2270d}.pair,.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.layout{grid-template-columns:26% 1fr}.layout article{min-height:410px}.layout p{margin:10px 0}.layout article:nth-child(2){background:#15363c;color:white}.layout article:nth-child(2) h3{color:#c5f4ad}pre{font:16px/1.36 Consolas,monospace;background:#15363c;color:#ecfff8;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;padding:16px;margin:12px 0}.layout pre{padding:0;font-size:19px;line-height:1.65}article{min-width:0}blockquote{margin:16px 0;padding:16px;background:#e3f3ea;border-radius:10px;font-weight:600}.reason{padding:22px 24px;font-size:20px;background:#dceadf;border-radius:12px;margin-top:16px}.reason strong{margin-right:16px}.stats,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats b{font-size:38px}.grid{margin-top:32px;grid-template-columns:16% repeat(4,1fr);align-items:center}.cell,.tech{padding:22px;font-size:26px;font-weight:600}.cell{border-radius:12px;background:white;border:1px solid #d8ded6}.cell small{display:block;font-size:13px;margin-top:8px}.standby{background:#c5f4ad}.muted{opacity:.5;border:dashed 1px}.tech{padding-left:0}a{display:inline-block;background:#146754;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;margin-top:16px}#screen[data-page="MongoDB"] pre{font-size:14px;line-height:1.2}#screen[data-page="MongoDB"] p,#screen[data-page="PostgreSQL"] p{font-size:17px;margin:13px 0}#screen[data-page="PostgreSQL"] pre{font-size:15px}
+@media(max-width:1000px){.pair,.layout{display:block}header{flex-wrap:wrap}main{overflow:auto}article{margin:12px 0}.grid{min-width:850px}aside{display:flex;overflow:auto}.stats{grid-template-columns:1fr 1fr}}
+</style>
+<header><b>◈ Relay</b><nav></nav><span>MOCK DATA &nbsp; / &nbsp; REPLAY</span></header>
+<main><h1></h1><section id="screen"></section></main>
+<script>
+const [screens,day,cases]=/*DATA*/;
+const names=Object.keys(screens), root=document.querySelector("#screen")
+const titles=["Tomorrow’s schedule","Customer calls","Eight edge cases + two controls","What can we quote?","Booking integrity","Escalation queue","Trace evidence"]
+document.querySelector("nav").innerHTML=names.map((n,i)=>'<button onclick="show('+i+')">'+n+'</button>').join("")
+function show(i){
+ const key=names[i];root.innerHTML=screens[key];root.dataset.page=key
+ document.querySelector("h1").innerHTML=titles[i]+'<span>Service date · '+day.day+' &nbsp; / &nbsp; IST</span>'
+ document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("on",i===j))
+ if(i===1||i===2)pick(0)
+}
+function pick(i){
+ const s=(root.dataset.page==="Calls"?day:cases).calls[i]
+ document.querySelectorAll("aside button").forEach((b,j)=>b.classList.toggle("on",i===j))
+ document.querySelector("#focus").innerHTML='<div class="pair"><article><h3>Call transcript</h3></article><article><h3>Structured details</h3><pre></pre></article></div><div class="reason"><strong></strong><span></span></div>'
+ const a=document.querySelector("#focus article")
+ s.transcript.forEach((line,j)=>{let e=document.createElement(j===1||j===4?"blockquote":"p");e.textContent=line;a.append(e)})
+ document.querySelector("pre").textContent=s.details?JSON.stringify(s.details,null,2):"Detail step skipped"
+ document.querySelector(".reason strong").textContent=s.action.toUpperCase()
+ document.querySelector(".reason span").textContent=s.reason
+}
+show(0)
+</script>

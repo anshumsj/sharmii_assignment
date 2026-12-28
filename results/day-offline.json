@@ -1,0 +1,289 @@
+{
+  "batch": "60275623-dd0f-488b-b426-412a366af1e1",
+  "day": "2026-12-29",
+  "calls": [
+    {
+      "customer": 1,
+      "key": "1",
+      "text": "AC leaking, near City Mall, 9 am",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "AC leaking, near City Mall, 9 am"
+      ],
+      "details": {
+        "problem": "AC leaking",
+        "landmark": "near City Mall",
+        "slot": "09:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 2,
+      "key": "1",
+      "text": "Fan rattling, near Park Gate, 9 am",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Fan rattling, near Park Gate, 9 am"
+      ],
+      "details": {
+        "problem": "Fan rattling",
+        "landmark": "near Park Gate",
+        "slot": "09:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 3,
+      "key": "1",
+      "text": "फ्रिज खराब है, स्कूल के पास, सुबह 9 बजे",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "फ्रिज खराब है, स्कूल के पास, सुबह 9 बजे"
+      ],
+      "details": {
+        "problem": "फ्रिज खराब है",
+        "landmark": "स्कूल के पास",
+        "slot": "09:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 4,
+      "key": "3",
+      "text": "Washer leaking, near Library, 4 pm",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "3",
+        "Let's check another time.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Washer leaking, near Library, 4 pm"
+      ],
+      "details": {
+        "problem": "Washer leaking",
+        "landmark": "near Library",
+        "slot": "16:00",
+        "intent": "details"
+      },
+      "action": "moved",
+      "reason": "Requested 16:00 available. Old window released.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 5,
+      "key": "1",
+      "text": "Oven cold, near City Hall, 11 am",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Oven cold, near City Hall, 11 am"
+      ],
+      "details": {
+        "problem": "Oven cold",
+        "landmark": "near City Hall",
+        "slot": "11:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 6,
+      "key": "2",
+      "text": "",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "2",
+        "Your visit is cancelled."
+      ],
+      "action": "cancel",
+      "reason": "Explicit cancellation released the window.",
+      "human": false
+    },
+    {
+      "customer": 7,
+      "key": "1",
+      "text": "Dryer noisy, near Bank, 2 pm",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Dryer noisy, near Bank, 2 pm"
+      ],
+      "details": {
+        "problem": "Dryer noisy",
+        "landmark": "near Bank",
+        "slot": "14:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 8,
+      "key": "1",
+      "text": "Fan stuck, near Park, 2 pm",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "Fan stuck, near Park, 2 pm"
+      ],
+      "details": {
+        "problem": "Fan stuck",
+        "landmark": "near Park",
+        "slot": "14:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    },
+    {
+      "customer": 9,
+      "key": "2",
+      "text": "",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "2",
+        "Your visit is cancelled."
+      ],
+      "action": "cancel",
+      "reason": "Explicit cancellation released the window.",
+      "human": false
+    },
+    {
+      "customer": 10,
+      "key": "1",
+      "text": "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, शाम 4 बजे",
+      "transcript": [
+        "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "Thank you for confirming.",
+        "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+        "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, शाम 4 बजे"
+      ],
+      "details": {
+        "problem": "फ्रिज ठंडा नहीं हो रहा",
+        "landmark": "मंदिर के पास",
+        "slot": "16:00",
+        "intent": "details"
+      },
+      "action": "confirmed",
+      "reason": "Details complete and booked time matches.",
+      "human": false,
+      "engine": "offline",
+      "error": ""
+    }
+  ],
+  "schedule": [
+    {
+      "technician": "Neha",
+      "slot": "09:00",
+      "customer": "Asha",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Neha",
+      "slot": "11:00",
+      "customer": "Arjun",
+      "status": "standby",
+      "reason": "First eligible standby for released 11:00 window."
+    },
+    {
+      "technician": "Neha",
+      "slot": "14:00",
+      "customer": "Tara",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Neha",
+      "slot": "16:00",
+      "customer": "Preeti",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "09:00",
+      "customer": "Dev",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "11:00",
+      "customer": "Noor",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "14:00",
+      "customer": "Om",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Kabir",
+      "slot": "16:00",
+      "customer": "Jai",
+      "status": "confirmed",
+      "reason": "Requested 16:00 available. Old window released."
+    },
+    {
+      "technician": "Leela",
+      "slot": "09:00",
+      "customer": "Isha",
+      "status": "confirmed",
+      "reason": "Details complete and booked time matches."
+    },
+    {
+      "technician": "Leela",
+      "slot": "14:00",
+      "customer": "Pia",
+      "status": "standby",
+      "reason": "First eligible standby for released 14:00 window."
+    }
+  ],
+  "queue": []
+}

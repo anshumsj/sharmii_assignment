@@ -1,0 +1,27 @@
+{
+  "_id": "caa8af58-f459-4e11-8fb8-7feb08d6e5a8/6",
+  "day": "2026-12-29",
+  "key": "1",
+  "text": "There is a burning smell from the washing machine",
+  "batch": "caa8af58-f459-4e11-8fb8-7feb08d6e5a8",
+  "error": "",
+  "human": true,
+  "action": "review",
+  "engine": "Groq",
+  "reason": "Urgent hazard. Escalate immediately and pause dispatch.",
+  "details": {
+    "slot": null,
+    "intent": "urgent",
+    "problem": "There is a burning smell from the washing machine",
+    "landmark": null
+  },
+  "customer": 6,
+  "transcript": [
+    "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "1",
+    "Thank you for confirming.",
+    "What is the appliance problem, nearby landmark and preferred time? उपकरण की समस्या, पास की पहचान और पसंदीदा समय बताएं।",
+    "There is a burning smell from the washing machine",
+    "A human coordinator will review this case."
+  ]
+}

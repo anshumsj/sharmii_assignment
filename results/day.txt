@@ -1,0 +1,22 @@
+01 Asha    confirmed  Details complete and booked time matches. 
+02 Dev     confirmed  Details complete and booked time matches. 
+03 Isha    confirmed  Details complete and booked time matches. 
+04 Jai     moved      Requested 16:00 available. Old window released. 
+05 Noor    confirmed  Details complete and booked time matches. 
+06 Ravi    cancel     Explicit cancellation released the window. 
+07 Tara    confirmed  Details complete and booked time matches. 
+08 Om      confirmed  Details complete and booked time matches. 
+09 Mira    cancel     Explicit cancellation released the window. 
+10 Preeti  confirmed  Details complete and booked time matches. 
+Batch 60275623-dd0f-488b-b426-412a366af1e1 for 2026-12-29
+Neha 09:00 Asha confirmed Details complete and booked time matches.
+Neha 11:00 Arjun standby First eligible standby for released 11:00 window.
+Neha 14:00 Tara confirmed Details complete and booked time matches.
+Neha 16:00 Preeti confirmed Details complete and booked time matches.
+Kabir 09:00 Dev confirmed Details complete and booked time matches.
+Kabir 11:00 Noor confirmed Details complete and booked time matches.
+Kabir 14:00 Om confirmed Details complete and booked time matches.
+Kabir 16:00 Jai confirmed Requested 16:00 available. Old window released.
+Leela 09:00 Isha confirmed Details complete and booked time matches.
+Leela 14:00 Pia standby First eligible standby for released 14:00 window.
+Human queue []

@@ -1,0 +1,10 @@
+{"input":"Washer leaking, near Metro, 9 am","output":{"problem":"Washer leaking","landmark":"near Metro","slot":"09:00","intent":"details"}}
+{"input":"फ्रिज खराब है, स्कूल के पास, सुबह 9 बजे","output":{"problem":"फ्रिज खराब है","landmark":"स्कूल के पास","slot":"09:00","intent":"details"}}
+{"input":"Fan stuck, near Metro, 2 pm","output":{"problem":"Fan stuck","landmark":"near Metro","slot":"14:00","intent":"details"}}
+{"input":"एसी से पानी टपक रहा है, मंदिर के पास, शाम 4 बजे","output":{"problem":"एसी से पानी टपक रहा है","landmark":"मंदिर के पास","slot":"16:00","intent":"details"}}
+{"input":"I won't be home","output":{"problem":null,"landmark":null,"slot":null,"intent":"away"}}
+{"input":"कल फोन मत करना","output":{"problem":null,"landmark":null,"slot":null,"intent":"stop"}}
+{"input":"Burning smell from dryer","output":{"problem":"Burning smell from dryer","landmark":null,"slot":null,"intent":"urgent"}}
+{"input":"खाना खाने के बाद शायद","output":{"problem":null,"landmark":null,"slot":null,"intent":"unclear"}}
+{"input":"What is the visit fee?","output":{"problem":null,"landmark":null,"slot":null,"intent":"question"}}
+{"input":"Change my slot to 11 am","output":{"problem":null,"landmark":null,"slot":"11:00","intent":"move"}}

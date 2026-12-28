@@ -1,0 +1,6 @@
+[
+ {"id":"P1","terms":["inspection fee","visit charge","visit fee","diagnostic fee","जांच शुल्क","विजिट चार्ज"],"answer":"A diagnostic visit costs ₹299. Parts and repair labour require a separate quote.","hi":"जांच शुल्क ₹299 है। पार्ट्स और मरम्मत का खर्च अलग है।"},
+ {"id":"P2","terms":["cleaning price","cleaning fee","cleaning cost","सफाई का खर्च"],"answer":"Basic filter cleaning costs ₹199.","hi":"फ़िल्टर की सामान्य सफाई का खर्च ₹199 है।"},
+ {"id":"F1","terms":["time slots","working hours","available windows","समय क्या","कितने बजे"],"answer":"Visits start at 09:00, 11:00, 14:00 or 16:00, subject to availability.","hi":"उपलब्धता के अनुसार समय 9, 11, दोपहर 2 या शाम 4 बजे है।"},
+ {"id":"F2","terms":["payment methods","pay by","accept upi","भुगतान"],"answer":"We accept UPI and cash after service.","hi":"सेवा के बाद UPI या नकद भुगतान कर सकते हैं।"}
+]

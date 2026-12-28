@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="title desc">
+<title id="title">Relay dispatch schedule</title>
+<desc id="desc">Ten of twelve slots occupied across three technicians. Jai moved to 16:00. Arjun and Pia came from the waiting list.</desc>
+<rect width="960" height="390" rx="18" fill="#10343a"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f6fffb">
+<text x="32" y="48" font-size="28" font-weight="bold">Technician schedule</text>
+<text x="922" y="46" text-anchor="end" font-size="20" fill="#c8f5b4">10 of 12 slots filled</text>
+<path d="M32 70H928" stroke="#427074"/>
+<text x="32" y="105" font-size="17" fill="#acd4cf">IST</text>
+<text x="236" y="105" font-size="20" text-anchor="middle" fill="#c7e6df">09:00</text>
+<text x="433" y="105" font-size="20" text-anchor="middle" fill="#c7e6df">11:00</text>
+<text x="630" y="105" font-size="20" text-anchor="middle" fill="#c7e6df">14:00</text>
+<text x="827" y="105" font-size="20" text-anchor="middle" fill="#c7e6df">16:00</text>
+<text x="32" y="165" font-size="22" font-weight="bold">Neha</text>
+<rect x="144" y="122" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="236" y="153" font-size="22" font-weight="bold">Asha</text><text x="236" y="177" font-size="16">Confirmed</text></g>
+<rect x="341" y="122" width="184" height="72" rx="10" fill="#c6f4ae"/>
+<g text-anchor="middle" fill="#10343a"><text x="433" y="153" font-size="22" font-weight="bold">Arjun</text><text x="433" y="177" font-size="16">From waitlist</text></g>
+<rect x="538" y="122" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="630" y="153" font-size="22" font-weight="bold">Tara</text><text x="630" y="177" font-size="16">Confirmed</text></g>
+<rect x="735" y="122" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="827" y="153" font-size="22" font-weight="bold">Preeti</text><text x="827" y="177" font-size="16">Confirmed</text></g>
+<text x="32" y="249" font-size="22" font-weight="bold">Kabir</text>
+<rect x="144" y="206" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="236" y="237" font-size="22" font-weight="bold">Dev</text><text x="236" y="261" font-size="16">Confirmed</text></g>
+<rect x="341" y="206" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="433" y="237" font-size="22" font-weight="bold">Noor</text><text x="433" y="261" font-size="16">Confirmed</text></g>
+<rect x="538" y="206" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="630" y="237" font-size="22" font-weight="bold">Om</text><text x="630" y="261" font-size="16">Confirmed</text></g>
+<rect x="735" y="206" width="184" height="72" rx="10" fill="#ffdda4"/>
+<g text-anchor="middle" fill="#10343a"><text x="827" y="237" font-size="22" font-weight="bold">Jai</text><text x="827" y="261" font-size="16">Moved</text></g>
+<text x="32" y="333" font-size="22" font-weight="bold">Leela</text>
+<rect x="144" y="290" width="184" height="72" rx="10" fill="#f1f8f6"/>
+<g text-anchor="middle" fill="#10343a"><text x="236" y="321" font-size="22" font-weight="bold">Isha</text><text x="236" y="345" font-size="16">Confirmed</text></g>
+<rect x="341" y="290" width="184" height="72" rx="10" fill="#21474d"/>
+<g text-anchor="middle" fill="#c4deda"><text x="433" y="333" font-size="22" font-weight="bold">Open</text></g>
+<rect x="538" y="290" width="184" height="72" rx="10" fill="#c6f4ae"/>
+<g text-anchor="middle" fill="#10343a"><text x="630" y="321" font-size="22" font-weight="bold">Pia</text><text x="630" y="345" font-size="16">From waitlist</text></g>
+<rect x="735" y="290" width="184" height="72" rx="10" fill="#21474d"/>
+<g text-anchor="middle" fill="#c4deda"><text x="827" y="333" font-size="22" font-weight="bold">Open</text></g>
+</g></svg>

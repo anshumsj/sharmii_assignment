@@ -1,65 +1,175 @@
-# Relay | Repair visit confirmation
+# Relay · Repair visit confirmation
 
-A Hindi and English text simulation for tomorrow's appliance visits. Start with **[the three-minute demo](Demo.mp4)** or download and open **[Review.html](Review.html)** in a browser. The viewer runs locally without accounts. It replays saved Groq outputs, with every call, the actual SQL join and the MongoDB handoff query.
+Relay helps a repair team decide **which visits are ready for dispatch tomorrow**. It asks customers to confirm, cancel or reschedule, collects appliance details in Hindi or English, and offers released slots to people on the waiting list.
 
-[Agent flow](Flow.pdf) · [One-page integration design](Integration.pdf) · [Successful and failed LangSmith runs](TRACES.md) · [10 training pairs](examples.jsonl)
+This is a **text simulation of a phone call** using mock customers. You type a keypad choice and a reply. No phone numbers, microphone or telephony account are needed.
 
-## What changed in the schedule
+**[Download the 3-minute demo](https://github.com/anshumsj/sharmii_assignment/raw/refs/heads/main/Demo.mp4)** · [Interactive replay](Review.html) · [Quick start](#quick-start) · [Eight test cases](#eight-test-cases) · [Design and traces](#design-and-traces)
 
-Ten mock customers start with reserved windows across three technicians. In the [normal Groq run](results/day-groq.json), seven confirmed their original times, Jai moved from 11:00 to 16:00 and two cancelled. Arjun and Pia took two of the three released places. The other standby customers had opted into different times. The schedule ends with **10 occupied places out of 12**, including both standby bookings. All mock dates use tomorrow in India (UTC+05:30).
+> **Review without installing anything.** Download [Review.html](Review.html) with GitHub’s **Download raw file** button and open it in your browser. Choose **Calls → Preeti** for a Hindi confirmation or **Edge cases → Noor** for a fully booked slot. The viewer replays saved results.
 
-The [stress run](results/cases-groq.json) uses a fresh copy of the same starting inventory. It deliberately concentrates difficult calls in one batch. Seven reach a human, one awaits retry, one cancels and one confirms in Hindi. **Held** means capacity reserved and dispatch paused. Only confirmed and pre-approved standby rows are ready to dispatch.
+## What happened to the 10 bookings?
 
-| Case | Actual outcome | Why |
-|---|---|---|
-| 1 · Key 7 | Review | Invalid key saved. No inferred consent. |
-| 2 · No answer | Retry pending | Preserve the original hold. |
-| 3 · Confirms then says they will be away | Review | The latest statement contradicts the key. |
-| 4 · Maybe after lunch | Review | No precise window to book. |
-| 5 · Requests 09:00 | Review | Three occupied places. Keep the 11:00 hold. |
-| 6 · Burning smell | Urgent review | Pause dispatch and flag the hazard. |
-| 7 · Repair cost | Review | The FAQ has no repair quote. |
-| 8 · Do not call | Suppress and review | Block a further call before greeting. Resolve without calling. |
+![Technician schedule showing seven unchanged visits, Jai moved to 16:00, two standby replacements and two open slots](docs/schedule.svg)
 
-## Run from the project root
+In the [recorded Groq run](results/day-groq.json), **seven customers kept their time**, Jai moved from 11:00 to 16:00, and Ravi and Mira cancelled. That freed three places. Arjun and Pia took two of them.
 
-Use Python 3.12 and Docker with Compose v2. The compose file starts two disposable, loopback-only services on ports 55439 and 27049. The credentials in the example are for this local mock setup only. Use empty dedicated databases if overriding the URLs.
+Why leave an 11:00 slot open? Neither remaining customer had agreed to that time. The other empty slot, at 16:00, was never booked. Relay only fills vacancies at times customers have already accepted.
 
-```powershell
-Copy-Item .env.example .env
-docker compose up -d --wait
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-.\.venv\Scripts\python.exe main.py --cases
-.\.venv\Scripts\python.exe test_dispatch.py -v
+## How a call works
+
+```mermaid
+flowchart TD
+    A["1 · Calling agent"] -->|Already opted out| B["Stop before greeting"]
+    A -->|1 Confirm or 3 Reschedule| C["2 · Detail agent"]
+    A -->|2 Cancel, invalid key or silence| D["3 · Decision agent"]
+    C -->|Question| E["Retrieve a bilingual FAQ passage"]
+    C -->|Visit details| D
+    E --> D
+    D -->|Complete and available| F["Confirm or move"]
+    D -->|Cancelled| G["Release the slot"]
+    D -->|No answer| H["Hold for retry"]
+    D -->|Unsafe, unclear or unavailable| I["Hold for human review"]
 ```
 
-On macOS or Linux use `cp .env.example .env`, `python3.12 -m venv .venv`, and substitute `.venv/bin/python` for the Windows executable. Stop the services with `docker compose down`. The first two runs use the real graph and both databases with a small offline parser for the supplied fixtures. No provider keys are needed for that path. [Recorded test output](results/tests.txt).
+[LangGraph](agents.py) routes one customer at a time. After all calls finish, the [scheduler](storage.py) fills released slots in waiting-list order. A **hold** reserves capacity while the technician stays off that visit.
 
-For the full model path, fill in GROQ_API_KEY and LANGSMITH_API_KEY in your local .env. Each live call uses Groq for detail extraction when appropriate and sends trace data to LangSmith. Use mock input only. The following commands assume an activated virtual environment.
+### One Hindi reply, end to end
+
+Preeti presses **1** and gives the following details.
+
+> फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, शाम 4 बजे
+
+LangChain asks Groq to extract the problem, landmark and time into a validated JSON object.
+
+```json
+{
+  "problem": "फ्रिज ठंडा नहीं हो रहा",
+  "landmark": "मंदिर के पास",
+  "slot": "16:00",
+  "intent": "details"
+}
+```
+
+The fridge is not cooling, the home is near the temple, and 16:00 matches her existing booking. The scheduler confirms the visit with Neha. [Inspect the LangSmith trace](https://smith.langchain.com/public/85a72a08-c98c-483e-b5bd-f71feaf17740/r)
+
+## Quick start
+
+Use **Python 3.12**, **Git** and **Docker with Compose v2**. Start Docker first. The offline demo uses LangGraph, PostgreSQL and MongoDB with a small local parser. **No API keys are required.**
+
+### 1. Get the project
 
 ```sh
-python main.py --live
-python main.py --live --cases
+git clone https://github.com/anshumsj/sharmii_assignment.git
+cd sharmii_assignment
+```
+
+### 2. Set up your environment
+
+**Windows PowerShell**
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS or Linux**
+
+```sh
+test -f .env || cp .env.example .env
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Run your first call
+
+```sh
+python -m pip install -r requirements.txt
+docker compose up -d --wait
+python main.py --interactive
+```
+
+Enter **1**, then type `AC leaking, near City Mall, 9 am`. The first customer, Asha, should be **confirmed**. Relay simulates the other nine calls and prints the schedule and human review queue.
+
+| To try this | Run |
+|---|---|
+| Simulate all ten bookings | `python main.py` |
+| Replay the eight edge cases and two controls | `python main.py --cases` |
+| Run the automated tests | `python test_dispatch.py -v` |
+| Stop both databases when finished | `docker compose down` |
+
+Each run creates a separate batch for tomorrow in India (UTC+05:30). Find the latest output for each mode in [results/](results/). The local databases use ports `55439` and `27049`. Use dedicated mock databases if you override the connection URLs.
+
+<details>
+<summary><strong>Use Groq and LangSmith for live extraction</strong></summary>
+
+Keep both databases running. Set `GROQ_API_KEY` and `LANGSMITH_API_KEY` in your local `.env`. Keep that file private. Live mode sends mock text to Groq and records traces in LangSmith.
+
+```sh
 python main.py --interactive --live
+python main.py --live
+python main.py --cases --live
 python traces.py
 ```
 
-Interactive mode replaces the first call. Try key 1 and “फ्रिज खराब है, स्कूल के पास, सुबह 9 बजे” or “What is the inspection fee?”. Each invocation creates a separate batch UUID. Outputs in results/ identify the engine and any extraction errors. To rebuild the read-only viewer from the saved files, run `python review.py`. The saved FAQ and Mongo document are separate evidence snapshots. The viewer uses those snapshots even after rerunning the CLI.
+The offline parser expects comma-separated details and a limited vocabulary. Live mode accepts free text. Check the `engine` and `error` fields in the saved results if a request goes to review unexpectedly.
 
-The trace script runs a Hindi confirmation and a controlled failure in the decision node. It checks the status returned by LangSmith and verifies rollback. Only `python traces.py --share` publishes new trace links and rewrites TRACES.md. Inspect the data before sharing.
+Run `python review.py` to rebuild the HTML viewer from the saved Groq files. The FAQ and MongoDB examples are separate snapshots. The video uses synthetic narration over the saved replay.
 
-## Implementation choices
+</details>
 
-- [agents.py](agents.py) defines typed graph state and conditional edges. The calling node records the keypad event. Confirmation and rescheduling enter the detail node. The decision node applies explicit policy. A handoff is a terminal queue entry, with the reason and human flag available to a coordinator. The simulator neither dials phones nor runs a real retry worker.
-- LangChain combines a bilingual prompt with Groq structured output and a Pydantic schema. The model extracts fields. Only scheduler code can reserve capacity. Missing or ungrounded fields, provider failure and vague replies fall back to review. Rules independently check safety and consent. The offline parser expects comma-separated problem, landmark and time and covers a limited vocabulary.
-- Retrieval uses unique phrase matches over [four short bilingual passages](faq.json). For this small price list a lexical lookup is auditable. In live mode the model receives the retrieved passage and must return its exact text or abstain. No match, competing hits or a changed quote lead to a human. The [₹299 inspection answer](results/faq.json) still needs visit details. A diagnostic fee cannot answer a total-cost question. Unlisted paraphrases may be escalated.
-- [PostgreSQL](schema.sql) holds stable relations, consent, visits, responses, technicians, queue order and decisions. One batch represents one independent service day. The schedule primary key gives each customer one place and UNIQUE(batch, tech, slot) prevents overlapping assignments within that simulation. [schedule.sql](schedule.sql) binds the batch and tomorrow's date via psycopg. The [production design](Integration.pdf) uses a shared calendar date across workers.
-- [storage.py](storage.py) starts with holds for all original customers. A move replaces its old row only after the target is available. Requests are resolved in call order, with no automatic reassignment of earlier denied moves. Standby customers have explicitly pre-approved one window. The first eligible customer in queue order fills each net vacancy up to the original count in that window.
-- MongoDB keeps variable-length transcripts, optional extraction fields and agent decisions together. See a [saved document](results/document.json) and [mongosh query](results/handoffs.js) for the captured stress batch in the shramii database. Replace the sample batch ID for a new run.
-- The SQL outbox commits with the schedule. Mongo writes use an upsert keyed by batch/customer. If delivery fails, run `python main.py --replay BATCH_UUID` after recovery. The mock batch uses one SQL transaction, including model calls. A crash before commit loses that batch. A real worker would persist each callback first and use short reservation transactions as shown in the design.
+## Eight test cases
 
-## Scope and reproducibility
+The [edge-case run](results/cases-groq.json) starts from a fresh schedule. Seven cases go to a person and one awaits a retry. Two additional calls check an ordinary cancellation and a successful Hindi confirmation.
 
-This is a simulation with a single detail turn. Consent and holds apply within each isolated dataset. The CLI creates fresh fictional identities each run. The model, FAQ and policies can be inspected without any training. Tests exercise all eight cases, actual database constraints, missing model access, repeated delivery, opt-out enforcement, rollback, saved live results and the JSONL schema. Model text may vary across runs. The video uses synthetic narration over the saved-run viewer. AI coding tools assisted development.
+| # | Customer response | What Relay does |
+|---|---|---|
+| 1 | Presses **7** | Records the invalid key and asks a person to verify the booking. |
+| 2 | No answer | Keeps the slot on hold for a retry. |
+| 3 | Confirms, then says “I will not be home” | Pauses dispatch because the reply contradicts the key. |
+| 4 | “Come sometime after lunch, maybe” | Requests clarification instead of guessing a time. |
+| 5 | Requests a full 09:00 slot | Preserves the original 11:00 hold and flags the conflict. |
+| 6 | Reports a burning smell | Flags an urgent hazard and pauses dispatch. |
+| 7 | “How much will the repair cost?” | Explains that the repair quote is unknown and refers the question. |
+| 8 | “Do not call me again” | Blocks further calls in this batch and sends the booking for review. |
+
+**[9 automated tests passed](results/tests.txt)** in the recorded run. The [test suite](test_dispatch.py) also checks duplicate bookings, model timeouts, rollback, repeat delivery, opt-out enforcement and the training examples.
+
+### Why the agent can quote ₹299 but cannot price a repair
+
+The [bilingual FAQ](faq.json) lists a **₹299 diagnostic visit**. Parts and repair labour need a separate quote. Retrieval looks for one matching passage. In live mode the model must quote it exactly or abstain. An ambiguous match, missing price or altered quote sends the question to a person. [See the inspection-fee response](results/faq.json)
+
+## How the data stays consistent
+
+```mermaid
+flowchart LR
+    A["Decision agent"] --> B["PostgreSQL transaction"]
+    B --> C["Schedule and decision"]
+    B --> D["Pending document in outbox"]
+    D -->|After commit| E["MongoDB call record"]
+    E -->|Human flag| F["Review queue"]
+```
+
+| Store | What it owns | Why |
+|---|---|---|
+| **PostgreSQL** | Customers, consent, visits, technicians, waiting list, responses and schedule | A transaction protects each move. A unique constraint prevents two bookings for the same technician and time in a batch. |
+| **MongoDB** | Transcript, extracted JSON and decision log | Each call can have different fields and a different number of turns. A coordinator can inspect the whole conversation in one document. |
+
+[SQL schema](schema.sql) · [Schedule by technician](schedule.sql) · [Saved MongoDB document](results/document.json) · [Human review query](results/handoffs.js)
+
+If MongoDB is unavailable, PostgreSQL keeps the pending document in an **outbox**. After recovery, run `python main.py --replay BATCH_UUID` with the printed batch ID. Replaying uses the same document ID, so it does not create duplicate records.
+
+## Design and traces
+
+| Resource | What to inspect |
+|---|---|
+| [Agent flow PDF](Flow.pdf) | Conditional routes, handoff and waiting-list pass |
+| [One-page integration design](Integration.pdf) | Booking APIs, telephony webhooks, database boundaries and failure handling |
+| [Successful LangSmith run](https://smith.langchain.com/public/85a72a08-c98c-483e-b5bd-f71feaf17740/r) | Hindi reply through extraction and confirmation |
+| [Failed LangSmith run](https://smith.langchain.com/public/9ff552b0-c72e-41dc-bd8c-a1f2dc05d0a0/r) | Deliberately injected scheduling outage. [The trace script](traces.py) verifies rollback. |
+| [10 Hindi and English JSONL pairs](examples.jsonl) | Training examples matching the extraction schema. No training is required. |
+
+**Simulation limits.** Each call has one detail turn. The retry and human review queues record work for follow-up. There is no automatic redial or live operator. The mock batch keeps one SQL transaction open across model calls. The production design persists callbacks first and uses short booking transactions against a shared calendar.
+
+Only `python traces.py --share` publishes new public links and rewrites [TRACES.md](TRACES.md). Review the mock data before sharing. AI coding tools assisted development.
